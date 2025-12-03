@@ -18,3 +18,5 @@ media/
 
 # Static raccolti (se usi collectstatic)
 staticfiles/
+
+
