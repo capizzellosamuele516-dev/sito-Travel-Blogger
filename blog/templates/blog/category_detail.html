@@ -1,0 +1,38 @@
+{% extends "blog/base.html" %}
+
+{% block content %}
+
+<section class="ws-section">
+    <h1>Categoria: {{ category.name }}</h1>
+    <p>Ecco tutti gli articoli legati a questa categoria.</p>
+</section>
+
+<section class="ws-section">
+    <div class="ws-cards">
+        {% for post in posts %}
+            <article class="ws-card">
+
+                {% if post.featured_image %}
+                <div class="ws-card-image-wrapper">
+                    <img src="{{ post.featured_image.url }}" class="ws-card-image" alt="{{ post.title }}">
+                </div>
+                {% endif %}
+
+                <h3>{{ post.title }}</h3>
+                <p>{{ post.excerpt }}</p>
+
+                <p style="font-size: 0.8rem; color: #777;">
+                    Pubblicato il {{ post.published_at|date:"d/m/Y" }}
+                </p>
+
+                <a href="{% url 'post_detail' post.slug %}" class="ws-link">
+                    Leggi di più →
+                </a>
+            </article>
+        {% empty %}
+            <p>Nessun articolo in questa categoria.</p>
+        {% endfor %}
+    </div>
+</section>
+
+{% endblock %}

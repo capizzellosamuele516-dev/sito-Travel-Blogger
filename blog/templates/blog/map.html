@@ -1,0 +1,123 @@
+{% extends "blog/base.html" %}
+{% load i18n l10n %}
+
+{% block title %}Travel Map · WanderlustSoul{% endblock %}
+
+{% block content %}
+{% get_current_language as LANGUAGE_CODE %}
+
+<section class="ws-section">
+    <h1>
+        {% if LANGUAGE_CODE == "es" %}
+            Mapa de viajes
+        {% elif LANGUAGE_CODE == "it" %}
+            Mappa di viaggio
+        {% else %}
+            Travel map
+        {% endif %}
+    </h1>
+
+    <p class="ws-section-sub">
+        {% if LANGUAGE_CODE == "es" %}
+            Un mapa interactivo con todos los destinos que han marcado mi viaje.
+            Cada pin representa un lugar que merece ser vivido, descubierto y recordado.
+            Toca o haz clic en un destino para abrir su página dedicada.
+        {% elif LANGUAGE_CODE == "it" %}
+            Una mappa interattiva che raccoglie tutte le destinazioni che hanno segnato il mio viaggio.
+            Ogni pin rappresenta un luogo che merita di essere vissuto, scoperto, ricordato.
+            Tocca o clicca su una destinazione per aprirne la pagina dedicata.
+        {% else %}
+            An interactive map collecting the destinations that have shaped my journey.
+            Each pin stands for a place worth living, discovering and remembering.
+            Tap or click on a destination to open its dedicated page.
+        {% endif %}
+    </p>
+
+    <div class="ws-map-wrapper">
+        <div id="ws-map"></div>
+    </div>
+</section>
+
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const mapContainer = document.getElementById("ws-map");
+    if (!mapContainer) return;
+    if (typeof L === "undefined") return;
+
+    const map = L.map("ws-map", {
+        zoomControl: false,
+    });
+
+    L.control.zoom({
+        position: "bottomright"
+    }).addTo(map);
+
+    L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
+        maxZoom: 19,
+        attribution: "&copy; OpenStreetMap &copy; CARTO"
+    }).addTo(map);
+
+    const wsIcon = L.divIcon({
+        className: "ws-map-marker",
+        html: '<div class="ws-map-pin"></div>',
+        iconSize: [24, 24],
+        iconAnchor: [12, 12]
+    });
+
+    const destinations = [
+        {% for d in destinations %}
+            {% if d.latitude and d.longitude %}
+        {
+            name: "{{ d.name|escapejs }}",
+            lat: "{{ d.latitude|unlocalize }}",
+            lng: "{{ d.longitude|unlocalize }}",
+            image: "{% if d.image %}{{ d.image.url }}{% else %}{% endif %}",
+            url: "{% url 'destination_detail' d.slug %}"
+        },
+            {% endif %}
+        {% endfor %}
+    ];
+
+    const bounds = [];
+
+    destinations.forEach(dest => {
+        const lat = parseFloat(dest.lat);
+        const lng = parseFloat(dest.lng);
+        if (isNaN(lat) || isNaN(lng)) return;
+
+        const marker = L.marker([lat, lng], { icon: wsIcon }).addTo(map);
+
+        const popupContent = `
+            <div style="width:190px; text-align:center;">
+                ${dest.image ? `<img src="${dest.image}" style="width:100%; border-radius:10px; margin-bottom:8px;">` : ""}
+                <h3 style="margin:0; font-size:1rem;">${dest.name}</h3>
+                <a href="${dest.url}" style="font-size:0.85rem; display:inline-block; margin-top:6px;">
+                    {% if LANGUAGE_CODE == "es" %}
+                        Abrir destino →
+                    {% elif LANGUAGE_CODE == "it" %}
+                        Apri destinazione →
+                    {% else %}
+                        Open destination →
+                    {% endif %}
+                </a>
+            </div>
+        `;
+
+        marker.bindPopup(popupContent);
+        bounds.push([lat, lng]);
+    });
+
+    if (bounds.length) {
+        map.fitBounds(bounds, {
+            padding: [40, 40],
+            maxZoom: 6
+        });
+    } else {
+        map.setView([20, 0], 2);
+    }
+});
+</script>
+{% endblock %}

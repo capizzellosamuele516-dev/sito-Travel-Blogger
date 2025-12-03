@@ -1,0 +1,101 @@
+{% extends "blog/base.html" %}
+{% load i18n %}
+{% get_current_language as LANGUAGE_CODE %}
+
+{# ============================
+   SEO: TITLE
+============================ #}
+{% block title %}
+    {{ post.title }} · WanderlustSoul
+{% endblock %}
+
+{# ============================
+   SEO: META DESCRIPTION
+============================ #}
+{% block meta_description %}
+<meta name="description" content="{{ post.summary }}">
+{% endblock %}
+
+{% block content %}
+
+<!-- ============================
+     BREADCRUMB
+============================ -->
+<nav style="font-size: 0.85rem; margin-bottom: 10px; color: #777;">
+    <a href="{% url 'home' %}" class="ws-link">
+        {% if LANGUAGE_CODE == "es" %}
+            Inicio
+        {% elif LANGUAGE_CODE == "it" %}
+            Home
+        {% else %}
+            Home
+        {% endif %}
+    </a>
+    /
+    <a href="{% url 'blog_list' %}" class="ws-link">
+        {% if LANGUAGE_CODE == "es" %}
+            Blog
+        {% elif LANGUAGE_CODE == "it" %}
+            Blog
+        {% else %}
+            Blog
+        {% endif %}
+    </a>
+    /
+    <span>{{ post.title }}</span>
+</nav>
+
+<!-- ============================
+     HERO ARTICOLO
+============================ -->
+<section class="ws-hero-detail">
+
+    {% if post.featured_image %}
+        <div class="ws-hero-detail-image-wrapper">
+            <img src="{{ post.featured_image.url }}"
+                 alt="{{ post.title }}"
+                 class="ws-hero-detail-image"
+                 loading="lazy">
+        </div>
+    {% endif %}
+
+    <div class="ws-hero-detail-text">
+        <h1>{{ post.title }}</h1>
+
+        <p class="ws-hero-detail-meta">
+            {% if LANGUAGE_CODE == "es" %}
+                Publicado el {{ post.published_at|date:"d/m/Y" }}
+            {% elif LANGUAGE_CODE == "it" %}
+                Pubblicato il {{ post.published_at|date:"d/m/Y" }}
+            {% else %}
+                Published on {{ post.published_at|date:"d/m/Y" }}
+            {% endif %}
+
+            {% if post.category %}
+                · <span class="ws-tag">{{ post.category.name }}</span>
+            {% endif %}
+        </p>
+    </div>
+</section>
+
+<!-- ============================
+     CONTENUTO ARTICOLO
+============================ -->
+<section class="ws-section ws-detail-content">
+    {{ post.content|linebreaks }}
+</section>
+
+<!-- ============================
+     LINK TORNA AL BLOG
+============================ -->
+<a href="{% url 'blog_list' %}" class="ws-link">
+    {% if LANGUAGE_CODE == "es" %}
+        ← Volver al blog
+    {% elif LANGUAGE_CODE == "it" %}
+        ← Torna al blog
+    {% else %}
+        ← Back to blog
+    {% endif %}
+</a>
+
+{% endblock %}

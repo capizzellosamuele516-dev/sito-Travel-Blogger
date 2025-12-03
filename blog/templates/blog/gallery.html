@@ -1,0 +1,154 @@
+{% extends "blog/base.html" %}
+{% load i18n %}
+{% get_current_language as LANGUAGE_CODE %}
+
+{# SEO: TITLE #}
+{% block title %}
+    {% if LANGUAGE_CODE == "es" %}
+        Galería · WanderlustSoul
+    {% elif LANGUAGE_CODE == "it" %}
+        Galleria · WanderlustSoul
+    {% else %}
+        Gallery · WanderlustSoul
+    {% endif %}
+{% endblock %}
+
+{# SEO: META DESCRIPTION #}
+{% block meta_description %}
+<meta name="description" content="{% if LANGUAGE_CODE == 'es' %}
+Una galería visual de los destinos que más me han marcado: fotos, lugares y momentos capturados en el camino.
+{% elif LANGUAGE_CODE == 'it' %}
+Una galleria visiva delle destinazioni che mi hanno colpito di più: foto, luoghi e momenti catturati lungo il viaggio.
+{% else %}
+A visual gallery of the destinations that left the biggest mark: photos, places and moments captured along the way.
+{% endif %}">
+{% endblock %}
+
+{% block content %}
+<section class="ws-section">
+    <h1>
+        {% if LANGUAGE_CODE == "es" %}
+            Galería de Viajes
+        {% elif LANGUAGE_CODE == "it" %}
+            Galleria di viaggio
+        {% else %}
+            Travel Gallery
+        {% endif %}
+    </h1>
+
+    <p class="ws-section-sub">
+        {% if LANGUAGE_CODE == "es" %}
+            Una selección de fotos de los lugares que me han robado el corazón. Haz clic en las imágenes para verlas a pantalla completa.
+        {% elif LANGUAGE_CODE == "it" %}
+            Una selezione di scatti dei posti che mi hanno rubato il cuore. Clicca sulle immagini per vederle a schermo intero.
+        {% else %}
+            A selection of shots from places that stole my heart. Click on the images to view them in full screen.
+        {% endif %}
+    </p>
+
+    <!-- GRID GALLERY -->
+    <div class="ws-gallery-grid">
+        {% for dest in destinations %}
+            {% if dest.image %}
+                <figure class="ws-gallery-item"
+                        data-index="{{ forloop.counter0 }}"
+                        data-title="{{ dest.name }}"
+                        data-location="{{ dest.country }}"
+                        data-image="{{ dest.image.url }}">
+                    <img src="{{ dest.image.url }}" alt="{{ dest.name }}">
+                    <figcaption>
+                        <span class="ws-gallery-dest-name">{{ dest.name }}</span>
+                        {% if dest.country %}
+                            <span class="ws-gallery-dest-country">{{ dest.country }}</span>
+                        {% endif %}
+                    </figcaption>
+                </figure>
+            {% endif %}
+        {% empty %}
+            <p>
+                {% if LANGUAGE_CODE == "es" %}
+                    Aún no hay imágenes en la galería. Añade alguna Destination con imagen desde el admin.
+                {% elif LANGUAGE_CODE == "it" %}
+                    Non ci sono ancora immagini in galleria. Aggiungi qualche destinazione con immagine dal pannello admin.
+                {% else %}
+                    No images in the gallery yet. Add some Destinations with images from the admin.
+                {% endif %}
+            </p>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- LIGHTBOX OVERLAY -->
+<div id="ws-lightbox" class="ws-lightbox">
+    <button class="ws-lightbox-close" onclick="closeLightbox()">×</button>
+    <button class="ws-lightbox-arrow ws-lightbox-arrow-left" onclick="changeLightbox(-1)">‹</button>
+    <button class="ws-lightbox-arrow ws-lightbox-arrow-right" onclick="changeLightbox(1)">›</button>
+
+    <div class="ws-lightbox-inner">
+        <img id="ws-lightbox-image" src="" alt="">
+        <div class="ws-lightbox-caption">
+            <h2 id="ws-lightbox-title"></h2>
+            <p id="ws-lightbox-location"></p>
+        </div>
+    </div>
+</div>
+
+<script>
+let currentLightboxIndex = 0;
+let lightboxItems = [];
+
+document.addEventListener("DOMContentLoaded", function () {
+    const items = document.querySelectorAll(".ws-gallery-item");
+    lightboxItems = Array.from(items);
+
+    items.forEach((item, index) => {
+        item.addEventListener("click", function () {
+            openLightbox(index);
+        });
+    });
+});
+
+function openLightbox(index) {
+    currentLightboxIndex = index;
+
+    const item = lightboxItems[currentLightboxIndex];
+    if (!item) return;
+
+    const imageUrl = item.dataset.image;
+    const title = item.dataset.title || "";
+    const location = item.dataset.location || "";
+
+    document.getElementById("ws-lightbox-image").src = imageUrl;
+    document.getElementById("ws-lightbox-title").textContent = title;
+    document.getElementById("ws-lightbox-location").textContent = location;
+
+    document.getElementById("ws-lightbox").classList.add("ws-lightbox-visible");
+}
+
+function closeLightbox() {
+    document.getElementById("ws-lightbox").classList.remove("ws-lightbox-visible");
+}
+
+function changeLightbox(direction) {
+    if (!lightboxItems.length) return;
+
+    currentLightboxIndex += direction;
+
+    if (currentLightboxIndex < 0) {
+        currentLightboxIndex = lightboxItems.length - 1;
+    } else if (currentLightboxIndex >= lightboxItems.length) {
+        currentLightboxIndex = 0;
+    }
+
+    openLightbox(currentLightboxIndex);
+}
+
+// Chiudi lightbox con ESC
+document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+        closeLightbox();
+    }
+});
+</script>
+
+{% endblock %}

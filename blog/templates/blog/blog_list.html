@@ -1,0 +1,152 @@
+{% extends "blog/base.html" %}
+{% load i18n %}
+{% get_current_language as LANGUAGE_CODE %}
+
+{# ============================
+   SEO: TITLE
+============================ #}
+{% block title %}
+    {% if LANGUAGE_CODE == "es" %}
+        Blog · WanderlustSoul
+    {% elif LANGUAGE_CODE == "it" %}
+        Blog · WanderlustSoul
+    {% else %}
+        Blog · WanderlustSoul
+    {% endif %}
+{% endblock %}
+
+{# ============================
+   SEO: META DESCRIPTION
+============================ #}
+{% block meta_description %}
+<meta name="description" content="
+{% if LANGUAGE_CODE == 'es' %}
+Artículos, itinerarios y reflexiones de viaje desde WanderlustSoul: una forma íntima de contar destinos y experiencias.
+{% elif LANGUAGE_CODE == 'it' %}
+Articoli, itinerari e riflessioni di viaggio da WanderlustSoul: un modo personale di trasformare i luoghi in storie.
+{% else %}
+Articles, itineraries and travel reflections from WanderlustSoul: a personal way to turn destinations into stories.
+{% endif %}
+">
+{% endblock %}
+
+{% block content %}
+
+<!-- ============================
+     HEADER BLOG
+============================ -->
+<section class="ws-section">
+    <h1>
+        {% if LANGUAGE_CODE == "es" %}
+            Desde el blog
+        {% elif LANGUAGE_CODE == "it" %}
+            Dal blog
+        {% else %}
+            From the blog
+        {% endif %}
+    </h1>
+
+    <p class="ws-section-sub">
+        {% if LANGUAGE_CODE == "es" %}
+            Artículos, itinerarios, consejos y pensamientos de viaje: este es el espacio de WanderlustSoul donde convierto los lugares en palabras.
+        {% elif LANGUAGE_CODE == "it" %}
+            Articoli, itinerari, consigli e pensieri di viaggio: questo è lo spazio di WanderlustSoul dove trasformo i luoghi in parole.
+        {% else %}
+            Articles, itineraries, tips and travel thoughts — this is where WanderlustSoul turns places into words.
+        {% endif %}
+    </p>
+</section>
+
+<!-- ============================
+     LISTA ARTICOLI
+============================ -->
+<section class="ws-section">
+    <h2>
+        {% if LANGUAGE_CODE == "es" %}
+            Todos los artículos
+        {% elif LANGUAGE_CODE == "it" %}
+            Tutti gli articoli
+        {% else %}
+            All articles
+        {% endif %}
+    </h2>
+
+    <div class="ws-cards">
+        {% for post in posts %}
+            <article class="ws-card ws-card-animate">
+
+                {% if post.featured_image %}
+                    <div class="ws-card-image-wrapper">
+                        <img src="{{ post.featured_image.url }}"
+                             alt="{{ post.title }}"
+                             class="ws-card-image"
+                             loading="lazy">
+                    </div>
+                {% endif %}
+
+                <h3>{{ post.title }}</h3>
+
+                {% if post.category %}
+                    <p style="font-size: 0.85rem; color: #999; margin-bottom: 4px;">
+                        {% if LANGUAGE_CODE == "es" %}
+                            Categoría:
+                        {% elif LANGUAGE_CODE == "it" %}
+                            Categoria:
+                        {% else %}
+                            Category:
+                        {% endif %}
+                        {{ post.category.name }}
+                    </p>
+                {% endif %}
+
+                <p>{{ post.excerpt }}</p>
+
+                <p style="font-size: 0.8rem; color: #777; margin-top: 6px;">
+                    {% if LANGUAGE_CODE == "es" %}
+                        Publicado el {{ post.published_at|date:"d/m/Y" }}
+                    {% elif LANGUAGE_CODE == "it" %}
+                        Pubblicato il {{ post.published_at|date:"d/m/Y" }}
+                    {% else %}
+                        Published on {{ post.published_at|date:"d/m/Y" }}
+                    {% endif %}
+                </p>
+
+                {% if post.slug %}
+                    <a href="{% url 'post_detail' post.slug %}" class="ws-link">
+                        {% if LANGUAGE_CODE == "es" %}
+                            Leer el artículo →
+                        {% elif LANGUAGE_CODE == "it" %}
+                            Leggi l’articolo →
+                        {% else %}
+                            Read the article →
+                        {% endif %}
+                    </a>
+                {% else %}
+                    <span class="ws-link" style="opacity: .6;">
+                        {% if LANGUAGE_CODE == "es" %}
+                            (sin enlace: falta slug)
+                        {% elif LANGUAGE_CODE == "it" %}
+                            (nessun link: manca lo slug)
+                        {% else %}
+                            (no link: missing slug)
+                        {% endif %}
+                    </span>
+                {% endif %}
+
+            </article>
+
+        {% empty %}
+            <p>
+                {% if LANGUAGE_CODE == "es" %}
+                    Aún no hay artículos. Crea uno desde el admin.
+                {% elif LANGUAGE_CODE == "it" %}
+                    Non ci sono ancora articoli. Creane uno dal pannello admin.
+                {% else %}
+                    No articles yet. Create one from the admin.
+                {% endif %}
+            </p>
+        {% endfor %}
+    </div>
+</section>
+
+{% endblock %}

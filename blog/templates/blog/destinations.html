@@ -1,0 +1,106 @@
+{% extends "blog/base.html" %}
+{% load i18n %}
+{% get_current_language as LANGUAGE_CODE %}
+
+{# SEO: TITLE #}
+{% block title %}
+    {% if LANGUAGE_CODE == "es" %}
+        Destinos · WanderlustSoul
+    {% elif LANGUAGE_CODE == "it" %}
+        Destinazioni · WanderlustSoul
+    {% else %}
+        Destinations · WanderlustSoul
+    {% endif %}
+{% endblock %}
+
+{# SEO: META DESCRIPTION #}
+{% block meta_description %}
+<meta name="description" content="
+{% if LANGUAGE_CODE == 'es' %}
+Explora todas las destinaciones de WanderlustSoul: ciudades, islas y lugares que realmente valen el viaje.
+{% elif LANGUAGE_CODE == 'it' %}
+Esplora tutte le destinazioni di WanderlustSoul: città, isole e luoghi che rendono davvero il viaggio speciale.
+{% else %}
+Explore all WanderlustSoul destinations: cities, islands and places that truly make the trip worth it.
+{% endif %}
+">
+{% endblock %}
+
+{% block content %}
+
+<section class="ws-section">
+    <h1>
+        {% if LANGUAGE_CODE == "es" %}
+            Destinos
+        {% elif LANGUAGE_CODE == "it" %}
+            Destinazioni
+        {% else %}
+            Destinations
+        {% endif %}
+    </h1>
+    <p class="ws-section-sub">
+        {% if LANGUAGE_CODE == "es" %}
+            Una selección de los lugares que más amo: ciudades, islas y momentos que realmente valen el viaje.
+        {% elif LANGUAGE_CODE == "it" %}
+            Una selezione dei posti che amo di più: città, isole e momenti che valgono davvero il viaggio.
+        {% else %}
+            A selection of the places I love the most: cities, islands and moments that are worth the trip.
+        {% endif %}
+    </p>
+</section>
+
+<section class="ws-section">
+    <h2>
+        {% if LANGUAGE_CODE == "es" %}
+            Todos los destinos
+        {% elif LANGUAGE_CODE == "it" %}
+            Tutte le destinazioni
+        {% else %}
+            All destinations
+        {% endif %}
+    </h2>
+
+    <div class="ws-cards">
+        {% for dest in destinations %}
+            <article class="ws-card ws-card-animate">
+                {% if dest.image %}
+                    <div class="ws-card-image-wrapper">
+                        <img src="{{ dest.image.url }}" alt="{{ dest.name }}" class="ws-card-image" loading="lazy">
+                    </div>
+                {% endif %}
+
+                <h3>{{ dest.name }}</h3>
+
+                {% if dest.country %}
+                    <p><strong>{{ dest.country }}</strong></p>
+                {% endif %}
+
+                {% if dest.short_description %}
+                    <p>{{ dest.short_description }}</p>
+                {% endif %}
+
+                <a href="{% url 'destination_detail' dest.slug %}" class="ws-link">
+                    {% if LANGUAGE_CODE == "es" %}
+                        Ver más →
+                    {% elif LANGUAGE_CODE == "it" %}
+                        Scopri di più →
+                    {% else %}
+                        Discover more →
+                    {% endif %}
+                </a>
+            </article>
+        {% empty %}
+            <p>
+                {% if LANGUAGE_CODE == "es" %}
+                    Aún no hay destinos. Añádelos desde el admin.
+                {% elif LANGUAGE_CODE == "it" %}
+                    Non ci sono ancora destinazioni. Aggiungile dal pannello admin.
+                {% else %}
+                    No destinations yet. Add them from the admin.
+                {% endif %}
+            </p>
+        {% endfor %}
+    </div>
+</section>
+
+{% endblock %}

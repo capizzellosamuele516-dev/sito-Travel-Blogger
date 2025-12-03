@@ -1,0 +1,378 @@
+{% load static i18n %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE|default:'en' }}">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}WanderlustSoul · Travel & Stories{% endblock %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    {# SEO BLOCKS #}
+    {% block meta_description %}{% endblock %}
+    {% block og_title %}{% endblock %}
+    {% block og_description %}{% endblock %}
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- CSS principale -->
+    <link rel="stylesheet" href="{% static 'blog/css/style.css' %}">
+</head>
+<body>
+
+<!-- PAGE LOADER -->
+<div id="ws-page-loader">
+    <div class="ws-loader-spinner"></div>
+</div>
+
+<!-- HEADER -->
+<header class="ws-header">
+    <div class="ws-header-inner">
+
+        <!-- LOGO -->
+        <a href="{% url 'home' %}" class="ws-logo-link" data-no-loader="true">
+            <span class="ws-logo-main">WanderlustSoul</span>
+            <span class="ws-logo-sub">Travel · Stories · Escape</span>
+        </a>
+
+        <!-- HAMBURGER (mobile) -->
+        <button
+            class="ws-nav-toggle"
+            id="wsNavToggle"
+            type="button"
+            aria-label="Toggle menu"
+            aria-expanded="false"
+            aria-controls="wsNav"
+        >
+            &#9776;
+        </button>
+
+        <!-- NAVBAR -->
+        <nav class="ws-nav" id="wsNav">
+            {% get_current_language as LANGUAGE_CODE %}
+
+            <a href="{% url 'home' %}" class="ws-nav-link">
+                {% if LANGUAGE_CODE == "es" %}
+                    Inicio
+                {% elif LANGUAGE_CODE == "it" %}
+                    Home
+                {% else %}
+                    Home
+                {% endif %}
+            </a>
+
+            <a href="{% url 'destinations' %}" class="ws-nav-link">
+                {% if LANGUAGE_CODE == "es" %}
+                    Destinos
+                {% elif LANGUAGE_CODE == "it" %}
+                    Destinazioni
+                {% else %}
+                    Destinations
+                {% endif %}
+            </a>
+
+            <a href="{% url 'map' %}" class="ws-nav-link">
+                {% if LANGUAGE_CODE == "es" %}
+                    Mapa
+                {% elif LANGUAGE_CODE == "it" %}
+                    Mappa
+                {% else %}
+                    Map
+                {% endif %}
+            </a>
+
+            <a href="{% url 'blog_list' %}" class="ws-nav-link">
+                {% if LANGUAGE_CODE == "es" %}
+                    Blog
+                {% elif LANGUAGE_CODE == "it" %}
+                    Blog
+                {% else %}
+                    Blog
+                {% endif %}
+            </a>
+
+            <a href="{% url 'gallery' %}" class="ws-nav-link">
+                {% if LANGUAGE_CODE == "es" %}
+                    Galería
+                {% elif LANGUAGE_CODE == "it" %}
+                    Galleria
+                {% else %}
+                    Gallery
+                {% endif %}
+            </a>
+
+            <a href="{% url 'about' %}" class="ws-nav-link">
+                {% if LANGUAGE_CODE == "es" %}
+                    Sobre mí
+                {% elif LANGUAGE_CODE == "it" %}
+                    Chi sono
+                {% else %}
+                    About me
+                {% endif %}
+            </a>
+
+            <!-- LANGUAGE SWITCHER -->
+            <form action="{% url 'set_language' %}" method="post" class="ws-lang-switcher">
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{{ request.path }}">
+
+                <!-- English -->
+                <button
+                    type="submit"
+                    name="language"
+                    value="en"
+                    class="ws-lang-btn {% if LANGUAGE_CODE == 'en' %}ws-lang-btn-active{% endif %}"
+                >
+                    <span class="ws-lang-flag ws-lang-flag-en"></span>
+                    <span class="ws-lang-label">EN</span>
+                </button>
+
+                <!-- Spanish -->
+                <button
+                    type="submit"
+                    name="language"
+                    value="es"
+                    class="ws-lang-btn {% if LANGUAGE_CODE == 'es' %}ws-lang-btn-active{% endif %}"
+                >
+                    <span class="ws-lang-flag ws-lang-flag-es"></span>
+                    <span class="ws-lang-label">ES</span>
+                </button>
+
+                <!-- Italian -->
+                <button
+                    type="submit"
+                    name="language"
+                    value="it"
+                    class="ws-lang-btn {% if LANGUAGE_CODE == 'it' %}ws-lang-btn-active{% endif %}"
+                >
+                    <span class="ws-lang-flag ws-lang-flag-it"></span>
+                    <span class="ws-lang-label">IT</span>
+                </button>
+            </form>
+
+        </nav>
+    </div>
+</header>
+
+<!-- CONTENUTO -->
+<main class="ws-main ws-page-transition">
+    {% block content %}{% endblock %}
+</main>
+
+<!-- FOOTER -->
+<footer class="ws-footer">
+    {% get_current_language as LANGUAGE_CODE %}
+    <p>
+        {% if LANGUAGE_CODE == "es" %}
+            © WanderlustSoul · Construido con Django · Siempre viajando solo con equipaje de mano
+        {% elif LANGUAGE_CODE == "it" %}
+            © WanderlustSoul · Creato con Django · Sempre in viaggio solo con bagaglio a mano
+        {% else %}
+            © WanderlustSoul · Built on Django · Made with carry-on luggage only
+        {% endif %}
+    </p>
+</footer>
+
+<!-- ================== SCRIPTS ================== -->
+
+<!-- MENU MOBILE -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const toggle = document.getElementById("wsNavToggle");
+    const nav = document.getElementById("wsNav");
+
+    if (toggle && nav) {
+        toggle.addEventListener("click", function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+
+            const isOpen = nav.classList.toggle("ws-nav-open");
+            toggle.classList.toggle("ws-nav-open", isOpen);
+            toggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        });
+
+        document.addEventListener("click", function (e) {
+            if (!nav.contains(e.target) && !toggle.contains(e.target)) {
+                nav.classList.remove("ws-nav-open");
+                toggle.classList.remove("ws-nav-open");
+                toggle.setAttribute("aria-expanded", "false");
+            }
+        });
+    }
+});
+</script>
+
+<!-- SWIPE CAROUSELS -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const wrappers = document.querySelectorAll(".ws-carousel-wrapper");
+
+    wrappers.forEach((wrapper) => {
+        let hideTimeout = null;
+        let touchStartX = null;
+        let touchStartY = null;
+        const SWIPE_THRESHOLD = 50;
+
+        function showArrowsTemporarily() {
+            wrapper.classList.add("ws-arrows-visible");
+            if (hideTimeout) clearTimeout(hideTimeout);
+            hideTimeout = setTimeout(() => {
+                wrapper.classList.remove("ws-arrows-visible");
+            }, 2000);
+        }
+
+        wrapper.addEventListener("touchstart", function (e) {
+            const t = e.touches[0];
+            touchStartX = t.clientX;
+            touchStartY = t.clientY;
+            showArrowsTemporarily();
+        }, { passive: true });
+
+        wrapper.addEventListener("touchend", function (e) {
+            if (touchStartX === null || touchStartY === null) return;
+
+            const t = e.changedTouches[0];
+            const dx = t.clientX - touchStartX;
+            const dy = t.clientY - touchStartY;
+
+            touchStartX = null;
+            touchStartY = null;
+
+            // se è più verticale che orizzontale → ignora
+            if (Math.abs(dx) <= Math.abs(dy)) return;
+            if (Math.abs(dx) < SWIPE_THRESHOLD) return;
+
+            const track = wrapper.querySelector(".ws-carousel-track");
+            if (!track) return;
+
+            const id = track.id;
+
+            if (dx < 0) {
+                // swipe sinistra → avanti
+                if (id === "featuredCarousel" && typeof window.moveSlide === "function") {
+                    window.moveSlide(1);
+                }
+                if (id === "blogCarousel" && typeof window.moveBlogSlide === "function") {
+                    window.moveBlogSlide(1);
+                }
+            } else {
+                // swipe destra → indietro
+                if (id === "featuredCarousel" && typeof window.moveSlide === "function") {
+                    window.moveSlide(-1);
+                }
+                if (id === "blogCarousel" && typeof window.moveBlogSlide === "function") {
+                    window.moveBlogSlide(-1);
+                }
+            }
+        }, { passive: true });
+
+        wrapper.addEventListener("click", function () {
+            showArrowsTemporarily();
+        });
+    });
+});
+</script>
+
+<!-- LAZY LOADING IMMAGINI -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const selectors = [
+        "img.ws-card-image",
+        ".ws-gallery-item img",
+        "img.ws-hero-detail-image",
+        "img.ws-hero-dest-image"
+    ];
+    document.querySelectorAll(selectors.join(",")).forEach(img => {
+        if (!img.hasAttribute("loading")) {
+            img.setAttribute("loading", "lazy");
+        }
+    });
+});
+</script>
+
+<!-- ANIMAZIONE CARDS (fade-in on scroll) -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const animatedCards = document.querySelectorAll(".ws-card-animate");
+
+    if ("IntersectionObserver" in window && animatedCards.length) {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("ws-card-visible");
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.3
+        });
+
+        animatedCards.forEach(card => observer.observe(card));
+    } else {
+        animatedCards.forEach(card => card.classList.add("ws-card-visible"));
+    }
+});
+</script>
+
+<!-- PAGE LOADER + PAGE TRANSITION (Apple-style) -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const loader = document.getElementById("ws-page-loader");
+    const page = document.querySelector(".ws-page-transition");
+    if (!loader || !page) return;
+
+    function revealPage() {
+        page.classList.add("ws-page-visible");
+    }
+
+    function hideLoader() {
+        loader.classList.remove("ws-loader-visible");
+        revealPage();
+    }
+
+    function showLoader() {
+        loader.classList.add("ws-loader-visible");
+        page.classList.remove("ws-page-visible");
+    }
+
+    // prima entrata
+    hideLoader();
+
+    window.addEventListener("load", hideLoader);
+    window.addEventListener("pageshow", function (event) {
+        if (event.persisted) {
+            hideLoader();
+        }
+    });
+
+    window.addEventListener("beforeunload", showLoader);
+
+    document.body.addEventListener("click", function (e) {
+        const link = e.target.closest("a");
+        if (!link) return;
+
+        const href = link.getAttribute("href");
+        if (!href || href.startsWith("#") || link.target === "_blank" || link.dataset.noLoader === "true") {
+            return;
+        }
+
+        showLoader();
+    });
+});
+</script>
+
+{# DEBUG lingua corrente, puoi eliminarlo quando non serve #}
+{% get_current_language as LANGUAGE_CODE %}
+<p style="position:fixed;bottom:4px;right:8px;font-size:10px;opacity:.6;z-index:9999;">
+    LANG = {{ LANGUAGE_CODE }}
+</p>
+
+</body>
+</html>

@@ -1,0 +1,261 @@
+{% extends "blog/base.html" %}
+{% load i18n %}
+{% get_current_language as LANGUAGE_CODE %}
+
+{# SEO: TITLE #}
+{% block title %}
+    {% if LANGUAGE_CODE == "es" %}
+        Sobre mí · WanderlustSoul
+    {% elif LANGUAGE_CODE == "it" %}
+        Chi sono · WanderlustSoul
+    {% else %}
+        About me · WanderlustSoul
+    {% endif %}
+{% endblock %}
+
+{# SEO: META DESCRIPTION #}
+{% block meta_description %}
+<meta name="description" content="{% if LANGUAGE_CODE == 'es' %}
+Conoce a la persona detrás de WanderlustSoul: una forma ligera, estética y emocional de vivir los viajes.
+{% elif LANGUAGE_CODE == 'it' %}
+Scopri la persona dietro WanderlustSoul: un modo leggero, estetico ed emozionale di vivere i viaggi.
+{% else %}
+Meet the soul behind WanderlustSoul: a light, aesthetic and emotional way of living travel.
+{% endif %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="ws-section">
+    <h1>
+        {% if LANGUAGE_CODE == "es" %}
+            Sobre mí
+        {% elif LANGUAGE_CODE == "it" %}
+            Chi sono
+        {% else %}
+            About me
+        {% endif %}
+    </h1>
+
+    <p style="font-size: 1.1rem; max-width: 800px;">
+        {% if LANGUAGE_CODE == "es" %}
+            Creo en los vuelos de último minuto, en los atardeceres que te dejan sin palabras,
+            en las ciudades que te cambian y en esos momentos en los que te sientes pequeña frente al mundo...
+            pero intensamente viva.
+        {% elif LANGUAGE_CODE == "it" %}
+            Credo nei voli last-minute, nei tramonti che ti lasciano senza parole,
+            nelle città che ti cambiano e in quei momenti in cui ti senti minuscola davanti al mondo…
+            ma incredibilmente viva.
+        {% else %}
+            I believe in last-minute flights, sunsets that leave you speechless,
+            cities that change you, and those moments when you feel tiny in front of the world…
+            but completely alive.
+        {% endif %}
+    </p>
+</section>    
+
+<section class="ws-section" style="display: flex; gap: 40px; flex-wrap: wrap; align-items: center;">
+    <div style="flex: 1; min-width: 260px;">
+        <h2>
+            {% if LANGUAGE_CODE == "es" %}
+                Quién soy realmente
+            {% elif LANGUAGE_CODE == "it" %}
+                Chi sono davvero
+            {% else %}
+                Who I really am
+            {% endif %}
+        </h2>
+
+        <p>
+            {% if LANGUAGE_CODE == "es" %}
+                Soy el alma detrás de <strong>WanderlustSoul</strong>.
+                Viajo para sentirme libre, perderme en los mercados,
+                descubrir playas que parecen secretos y encontrar un poco de mí misma en cada lugar nuevo.
+            {% elif LANGUAGE_CODE == "it" %}
+                Sono l’anima dietro <strong>WanderlustSoul</strong>.
+                Viaggio per sentirmi libera, perdermi nei mercati locali,
+                scoprire spiagge che sembrano segrete e trovare un pezzetto di me in ogni posto nuovo.
+            {% else %}
+                I’m the soul behind <strong>WanderlustSoul</strong>.
+                I travel to feel free, to get lost in local markets,
+                to discover beaches that feel like secrets, and to find a little bit of myself in every new place.
+            {% endif %}
+        </p>
+
+        <p>
+            {% if LANGUAGE_CODE == "es" %}
+                Me emocionan los aeropuertos, los nuevos comienzos y los paseos sin rumbo.
+                Me gusta contar mis viajes como si se los contara a una amiga delante de un café.
+            {% elif LANGUAGE_CODE == "it" %}
+                Mi emozionano gli aeroporti, i nuovi inizi e le passeggiate senza meta.
+                Mi piace raccontare i miei viaggi come se li stessi raccontando a un’amica davanti a un caffè.
+            {% else %}
+                Airports, new beginnings and aimless walks make me happy.
+                I like to tell my travel stories as if I were talking to a friend over coffee.
+            {% endif %}
+        </p>
+    </div>
+
+    <!-- FOTO -->
+    <div style="flex: 1; min-width: 260px;">
+        <div style="width: 100%; height: 280px; background: #eee; border-radius: 12px; 
+                    display: flex; justify-content: center; align-items: center; color: #999;">
+            <p>
+                {% if LANGUAGE_CODE == "es" %}
+                    Tu foto aquí (puedes añadirla después)
+                {% elif LANGUAGE_CODE == "it" %}
+                    La tua foto qui (puoi aggiungerla dopo)
+                {% else %}
+                    Your photo here (you can add it later)
+                {% endif %}
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="ws-section">
+    <h2>
+        {% if LANGUAGE_CODE == "es" %}
+            Mi forma de viajar
+        {% elif LANGUAGE_CODE == "it" %}
+            Il mio modo di viaggiare
+        {% else %}
+            My way of traveling
+        {% endif %}
+    </h2>
+
+    <p>
+        {% if LANGUAGE_CODE == "es" %}
+            Viajo ligera, curiosa y siempre con una lista de “lugares por ver” guardada en alguna app.
+            Me encantan los lugares elegantes pero auténticos, los hoteles con vistas,
+            los días lentos y las noches improvisadas.
+        {% elif LANGUAGE_CODE == "it" %}
+            Viaggio leggera, curiosa e sempre con una lista di “posti da vedere” salvata da qualche parte.
+            Amo i luoghi eleganti ma autentici, gli hotel con vista,
+            le giornate lente e le serate improvvisate.
+        {% else %}
+            I travel light, curious, and always with a list of “places to see” saved in some app.
+            I love places that are both elegant and real, hotels with a view,
+            slow days and spontaneous nights.
+        {% endif %}
+    </p>
+
+    <p>
+        {% if LANGUAGE_CODE == "es" %}
+            Para mí, viajar significa sumergirme de verdad: hablar con la gente local,
+            probar sabores nuevos y dejarme sorprender por una calle que no estaba en el plan.
+        {% elif LANGUAGE_CODE == "it" %}
+            Per me viaggiare significa immergermi davvero: parlare con i locali,
+            assaggiare nuovi sapori e lasciarmi sorprendere da una strada che non era nei piani.
+        {% else %}
+            For me, traveling means truly diving in: talking to locals,
+            tasting new flavours, and letting myself be surprised by a street that wasn’t on the plan.
+        {% endif %}
+    </p>
+</section>
+
+<section class="ws-section">
+    <h2>
+        {% if LANGUAGE_CODE == "es" %}
+            Qué encontrarás en WanderlustSoul
+        {% elif LANGUAGE_CODE == "it" %}
+            Cosa troverai in WanderlustSoul
+        {% else %}
+            What you’ll find on WanderlustSoul
+        {% endif %}
+    </h2>
+
+    <ul style="margin-left: 18px; line-height: 1.7;">
+        {% if LANGUAGE_CODE == "es" %}
+            <li>Guías de viaje honestas, sin relleno.</li>
+            <li>Itinerarios listos para guardar.</li>
+            <li>Hoteles, rooftops y beach clubs que realmente merecen la pena.</li>
+            <li>Consejos prácticos (y también estéticos) para viajar mejor.</li>
+            <li>Una pequeña parte de mí en cada historia.</li>
+        {% elif LANGUAGE_CODE == "it" %}
+            <li>Guide di viaggio oneste, senza fronzoli.</li>
+            <li>Itinerari pronti da salvare e usare.</li>
+            <li>Hotel, rooftop e beach club che meritano davvero.</li>
+            <li>Consigli pratici (e anche estetici) per viaggiare meglio.</li>
+            <li>Un pezzetto di me in ogni storia.</li>
+        {% else %}
+            <li>Honest travel guides, without fluff.</li>
+            <li>Itineraries ready to save and use.</li>
+            <li>Hotels, rooftops and beach clubs that are genuinely worth it.</li>
+            <li>Practical (and aesthetic) tips to travel better.</li>
+            <li>A small piece of me in every story.</li>
+        {% endif %}
+    </ul>
+</section>
+
+<section class="ws-section">
+    <h2>
+        {% if LANGUAGE_CODE == "es" %}
+            Por qué “WanderlustSoul”
+        {% elif LANGUAGE_CODE == "it" %}
+            Perché “WanderlustSoul”
+        {% else %}
+            Why “WanderlustSoul”
+        {% endif %}
+    </h2>
+
+    <p>
+        {% if LANGUAGE_CODE == "es" %}
+            “Wanderlust” es ese deseo casi salvaje de salir, explorar y descubrir.
+        {% elif LANGUAGE_CODE == "it" %}
+            “Wanderlust” è quel desiderio quasi selvaggio di partire, esplorare e scoprire.
+        {% else %}
+            “Wanderlust” is that almost wild urge to leave, explore and discover.
+        {% endif %}
+    </p>
+
+    <p>
+        {% if LANGUAGE_CODE == "es" %}
+            “Soul” es el alma que dejo en cada lugar al que voy.
+        {% elif LANGUAGE_CODE == "it" %}
+            “Soul” è l’anima che lascio in ogni posto in cui vado.
+        {% else %}
+            “Soul” is the part of my soul I leave in every place I visit.
+        {% endif %}
+    </p>
+
+    <p>
+        {% if LANGUAGE_CODE == "es" %}
+            Juntas, representan lo que soy cuando viajo: libre, curiosa, valiente y totalmente yo misma.
+        {% elif LANGUAGE_CODE == "it" %}
+            Insieme rappresentano ciò che sono quando viaggio: libera, curiosa, coraggiosa e completamente me stessa.
+        {% else %}
+            Together, they represent who I am when I travel: free, curious, bold, and fully myself.
+        {% endif %}
+    </p>
+</section>
+
+<section class="ws-section">
+    <h2>
+        {% if LANGUAGE_CODE == "es" %}
+            Sigamos en contacto
+        {% elif LANGUAGE_CODE == "it" %}
+            Restiamo in contatto
+        {% else %}
+            Let’s stay in touch
+        {% endif %}
+    </h2>
+
+    <p>
+        {% if LANGUAGE_CODE == "es" %}
+            Si te apetece, podemos seguir viajando juntos.
+            Escríbeme, cuéntame cuál es tu lugar favorito en el mundo
+            o sígueme en redes.
+        {% elif LANGUAGE_CODE == "it" %}
+            Se ti va, possiamo continuare a viaggiare insieme.
+            Scrivimi, raccontami qual è il tuo posto preferito al mondo
+            oppure seguimi sui social.
+        {% else %}
+            If you’d like, we can keep traveling together.
+            Write to me, tell me about your favourite place in the world,
+            or follow along on social media.
+        {% endif %}
+    </p>
+</section>
+
+{% endblock %}

@@ -1,0 +1,466 @@
+{% extends "blog/base.html" %}
+{% load i18n %}
+{% get_current_language as LANGUAGE_CODE %}
+
+{# SEO: TITLE #}
+{% block title %}
+    {% if LANGUAGE_CODE == "es" %}
+        WanderlustSoul · Viajes & Historias
+    {% elif LANGUAGE_CODE == "it" %}
+        WanderlustSoul · Viaggi & Storie
+    {% else %}
+        WanderlustSoul · Travel & Stories
+    {% endif %}
+{% endblock %}
+
+{# SEO: META DESCRIPTION #}
+{% block meta_description %}
+<meta name="description" content="
+{% if LANGUAGE_CODE == 'es' %}
+Explora destinos seleccionados, historias de viaje reales y una forma ligera de vivir el mundo con WanderlustSoul.
+{% elif LANGUAGE_CODE == 'it' %}
+Scopri destinazioni selezionate con cura, racconti di viaggio autentici e un modo semplice per esplorare il mondo con WanderlustSoul.
+{% else %}
+Discover curated destinations, real travel stories and a light way of exploring the world with WanderlustSoul.
+{% endif %}
+">
+{% endblock %}
+
+{% block content %}
+
+<!-- =============== HERO HOME =============== -->
+
+<section class="ws-hero-home">
+    <div class="ws-hero-home-image"></div>
+    <div class="ws-hero-home-overlay"></div>
+    <div class="ws-hero-home-content">
+
+        <p class="ws-hero-kicker">
+            {% if LANGUAGE_CODE == "es" %}
+                Viajes · Historias · Escape
+            {% elif LANGUAGE_CODE == "it" %}
+                Viaggi · Storie · Escape
+            {% else %}
+                Travel · Stories · Escape
+            {% endif %}
+        </p>
+
+        <h1>
+            {% if LANGUAGE_CODE == "es" %}
+                Viaja ligero, vive intensamente.
+            {% elif LANGUAGE_CODE == "it" %}
+                Viaggia leggero, vivi intensamente.
+            {% else %}
+                Travel light, live fully.
+            {% endif %}
+        </h1>
+
+        <p class="ws-hero-sub">
+            {% if LANGUAGE_CODE == "es" %}
+                WanderlustSoul es mi diario de viaje: destinos que dejan huella,
+                rooftops de ensueño y pequeños momentos que merece la pena recordar.
+            {% elif LANGUAGE_CODE == "it" %}
+                WanderlustSoul è il mio diario di viaggio: destinazioni che lasciano il segno,
+                rooftops da sogno e piccoli momenti che vale la pena ricordare.
+            {% else %}
+                WanderlustSoul is my travel diary: destinations that leave a mark,
+                dreamy rooftops, and small moments worth remembering.
+            {% endif %}
+        </p>
+
+        <a href="{% url 'destinations' %}" class="ws-btn-primary">
+            {% if LANGUAGE_CODE == "es" %}
+                Explora los destinos
+            {% elif LANGUAGE_CODE == "it" %}
+                Esplora le destinazioni
+            {% else %}
+                Explore destinations
+            {% endif %}
+        </a>
+    </div>
+</section>
+
+<!-- =============== DESTINAZIONI IN EVIDENZA =============== -->
+
+<section class="ws-section">
+    <h2>
+        {% if LANGUAGE_CODE == "es" %}
+            Destinos destacados
+        {% elif LANGUAGE_CODE == "it" %}
+            Destinazioni in evidenza
+        {% else %}
+            Featured destinations
+        {% endif %}
+    </h2>
+
+    <p class="ws-section-sub">
+        {% if LANGUAGE_CODE == "es" %}
+            Lugares que me han robado el corazón y que recomendaría a cualquiera que quiera viajar ahora mismo.
+        {% elif LANGUAGE_CODE == "it" %}
+            Luoghi che mi hanno rubato il cuore e che consiglierei a chiunque voglia partire adesso.
+        {% else %}
+            Places that stole my heart and that I’d recommend to anyone ready to travel right now.
+        {% endif %}
+    </p>
+
+    <div class="ws-carousel-wrapper">
+
+        <!-- Freccia sinistra -->
+        <button class="ws-carousel-btn ws-carousel-btn-left" onclick="moveSlide(-1)">
+            <svg class="ws-arrow-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M14.5 5.5 L8.5 12 L14.5 18.5" />
+            </svg>
+        </button>
+
+        <!-- TRACK CAROSELLO -->
+        <div class="ws-carousel-track" id="featuredCarousel">
+            {% for dest in featured_destinations %}
+                <article class="ws-card ws-carousel-item ws-card-animate" data-index="{{ forloop.counter0 }}">
+                    {% if dest.image %}
+                        <div class="ws-card-image-wrapper">
+                            <img src="{{ dest.image.url }}" alt="{{ dest.name }}" class="ws-card-image">
+                        </div>
+                    {% endif %}
+                    <h3>{{ dest.name }}</h3>
+                    {% if dest.country %}
+                        <p><strong>{{ dest.country }}</strong></p>
+                    {% endif %}
+                    <p>{{ dest.short_description }}</p>
+                    <a href="{% url 'destination_detail' dest.slug %}" class="ws-link">
+                        {% if LANGUAGE_CODE == "es" %}
+                            Ver más →
+                        {% elif LANGUAGE_CODE == "it" %}
+                            Scopri di più →
+                        {% else %}
+                            Discover more →
+                        {% endif %}
+                    </a>
+                </article>
+            {% endfor %}
+        </div>
+
+        <!-- Freccia destra -->
+        <button class="ws-carousel-btn ws-carousel-btn-right" onclick="moveSlide(1)">
+            <svg class="ws-arrow-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9.5 5.5 L15.5 12 L9.5 18.5" />
+            </svg>
+        </button>
+
+        <!-- DOTS -->
+        <div class="ws-carousel-dots" id="featuredDots">
+            {% for dest in featured_destinations %}
+                <button class="ws-dot{% if forloop.first %} ws-dot-active{% endif %}" 
+                        data-index="{{ forloop.counter0 }}"
+                        onclick="goToSlide({{ forloop.counter0 }})">
+                </button>
+            {% endfor %}
+        </div>
+
+    </div>
+</section>
+
+<!-- =============== DAL BLOG =============== -->
+
+<section class="ws-section">
+    <h2>
+        {% if LANGUAGE_CODE == "es" %}
+            Desde el blog
+        {% elif LANGUAGE_CODE == "it" %}
+            Dal blog
+        {% else %}
+            From the blog
+        {% endif %}
+    </h2>
+
+    <p class="ws-section-sub">
+        {% if LANGUAGE_CODE == "es" %}
+            Itinerarios, consejos y relatos que puedes guardar para tu próximo viaje.
+        {% elif LANGUAGE_CODE == "it" %}
+            Itinerari, consigli e racconti da salvare per il tuo prossimo viaggio.
+        {% else %}
+            Itineraries, tips and stories you can save for your next trip.
+        {% endif %}
+    </p>
+
+    <div class="ws-carousel-wrapper">
+
+        <!-- Freccia sinistra -->
+        <button class="ws-carousel-btn ws-carousel-btn-left" onclick="moveBlogSlide(-1)">
+            <svg class="ws-arrow-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M14.5 5.5 L8.5 12 L14.5 18.5" />
+            </svg>
+        </button>
+
+        <!-- TRACK CAROSELLO -->
+        <div class="ws-carousel-track" id="blogCarousel">
+            {% for post in featured_posts %}
+                <article class="ws-card ws-carousel-item ws-card-animate" data-index="{{ forloop.counter0 }}">                  
+                    {% if post.featured_image %}
+                        <div class="ws-card-image-wrapper">
+                            <img src="{{ post.featured_image.url }}" alt="{{ post.title }}" class="ws-card-image">
+                        </div>
+                    {% endif %}
+
+                    <h3>{{ post.title }}</h3>
+
+                    {% if post.category %}
+                        <p style="font-size: 0.85rem; color: #999; margin-bottom: 4px;">
+                            {{ post.category.name }}
+                        </p>
+                    {% endif %}
+
+                    <p>{{ post.excerpt }}</p>
+
+                    {% if post.slug %}
+                        <a href="{% url 'post_detail' post.slug %}" class="ws-link">
+                            {% if LANGUAGE_CODE == "es" %}
+                                Leer el artículo →
+                            {% elif LANGUAGE_CODE == "it" %}
+                                Leggi l'articolo → 
+                            {% else %}
+                                Read the article →
+                            {% endif %}
+                        </a>
+                    {% endif %}
+                </article>
+            {% endfor %}
+        </div>
+
+        <!-- Freccia destra -->
+        <button class="ws-carousel-btn ws-carousel-btn-right" onclick="moveBlogSlide(1)">
+            <svg class="ws-arrow-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9.5 5.5 L15.5 12 L9.5 18.5" />
+            </svg>
+        </button>
+
+        <!-- DOTS -->
+        <div class="ws-carousel-dots" id="blogDots">
+            {% for post in featured_posts %}
+                <button class="ws-dot{% if forloop.first %} ws-dot-active{% endif %}"
+                        data-index="{{ forloop.counter0 }}"
+                        onclick="goToBlogSlide({{ forloop.counter0 }})">
+                </button>
+            {% endfor %}
+        </div>
+
+    </div>
+</section>
+
+<!-- =============== ABOUT PREVIEW =============== -->
+
+<section class="ws-section ws-home-about">
+    <div>
+        <h2>
+            {% if LANGUAGE_CODE == "es" %}
+                Quién está detrás de WanderlustSoul
+            {% elif LANGUAGE_CODE == "it" %}
+                Chi c'è dietro WanderlustSoul
+            {% else %}
+                Who’s behind WanderlustSoul
+            {% endif %}
+        </h2>
+        <p>
+            {% if LANGUAGE_CODE == "es" %}
+                Una persona que ama viajar ligero, con el móvil lleno de fotos y la cabeza llena de planes.
+                Me gustan los hoteles con vistas, los atardeceres imposibles de capturar
+                y las ciudades en las que podría vivir.
+            {% elif LANGUAGE_CODE == "it" %}
+                Una persona che ama viaggiare leggera, con il telefono pieno di foto e la testa piena di piani.
+                Amo gli hotel con vista, i tramonti impossibili da catturare
+                e le città in cui potrei immaginarmi di vivere.
+            {% else %}
+                Someone who loves to travel light, with a phone full of photos and a head full of plans.
+                I love hotels with a view, sunsets you can’t quite capture,
+                and cities I could imagine living in.
+            {% endif %}
+        </p>
+        <a href="{% url 'about' %}" class="ws-link">
+            {% if LANGUAGE_CODE == "es" %}
+                Conozcámonos mejor →
+            {% elif LANGUAGE_CODE == "it" %}
+                Conosciamoci meglio →
+            {% else %}
+                Get to know me better →
+            {% endif %}
+        </a>
+    </div>
+</section>
+
+{# ================== SCRIPTS CAROSELLO ================== #}
+
+<script>
+// helper: desktop vs mobile
+function isDesktop() {
+    return window.innerWidth > 768;
+}
+</script>
+
+<!-- =============== SCRIPT CAROSELLO DESTINATIONS =============== -->
+<script>
+let currentIndex = 0;
+let autoSlideInterval = null;
+
+function getCarouselElements() {
+    const track = document.getElementById("featuredCarousel");
+    const items = track ? track.querySelectorAll(".ws-carousel-item") : [];
+    const dotsContainer = document.getElementById("featuredDots");
+    const dots = dotsContainer ? dotsContainer.querySelectorAll(".ws-dot") : [];
+    return { track, items, dots };
+}
+
+function updateCarousel() {
+    const { track, items, dots } = getCarouselElements();
+    if (!track || !items.length) return;
+
+    const cardWidth = items[0].offsetWidth + 22; // 22 = gap
+    track.style.transform = `translateX(-${currentIndex * cardWidth}px)`;
+
+    dots.forEach((dot, idx) => {
+        dot.classList.toggle("ws-dot-active", idx === currentIndex);
+    });
+}
+
+function moveSlide(direction) {
+    const { items } = getCarouselElements();
+    if (!items.length) return;
+
+    currentIndex += direction;
+
+    if (currentIndex < 0) {
+        currentIndex = items.length - 1;
+    } else if (currentIndex >= items.length) {
+        currentIndex = 0;
+    }
+
+    updateCarousel();
+    resetAutoSlide();
+}
+
+function goToSlide(index) {
+    const { items } = getCarouselElements();
+    if (!items.length) return;
+
+    currentIndex = index;
+    updateCarousel();
+    resetAutoSlide();
+}
+
+function startAutoSlide() {
+    const { items } = getCarouselElements();
+    if (!items.length) return;
+
+    // niente auto-slide su mobile
+    if (!isDesktop()) {
+        if (autoSlideInterval) {
+            clearInterval(autoSlideInterval);
+            autoSlideInterval = null;
+        }
+        return;
+    }
+
+    if (autoSlideInterval) clearInterval(autoSlideInterval);
+    autoSlideInterval = setInterval(() => {
+        moveSlide(1);
+    }, 5000);
+}
+
+function resetAutoSlide() {
+    startAutoSlide();
+}
+
+window.addEventListener("load", () => {
+    updateCarousel();
+    startAutoSlide();
+});
+
+window.addEventListener("resize", () => {
+    updateCarousel();
+    startAutoSlide();
+});
+</script>
+
+<!-- =============== SCRIPT CAROSELLO BLOG =============== -->
+<script>
+let blogIndex = 0;
+let blogAutoSlide = null;
+
+function getBlogElements() {
+    const track = document.getElementById("blogCarousel");
+    const items = track ? track.querySelectorAll(".ws-carousel-item") : [];
+    const dotsContainer = document.getElementById("blogDots");
+    const dots = dotsContainer ? dotsContainer.querySelectorAll(".ws-dot") : [];
+    return { track, items, dots };
+}
+
+function updateBlogCarousel() {
+    const { track, items, dots } = getBlogElements();
+    if (!track || !items.length) return;
+
+    const cardWidth = items[0].offsetWidth + 22;
+    track.style.transform = `translateX(-${blogIndex * cardWidth}px)`;
+
+    dots.forEach((dot, idx) => {
+        dot.classList.toggle("ws-dot-active", idx === blogIndex);
+    });
+}
+
+function moveBlogSlide(direction) {
+    const { items } = getBlogElements();
+    if (!items.length) return;
+
+    blogIndex += direction;
+
+    if (blogIndex < 0) {
+        blogIndex = items.length - 1;
+    } else if (blogIndex >= items.length) {
+        blogIndex = 0;
+    }
+
+    updateBlogCarousel();
+    resetBlogAutoSlide();
+}
+
+function goToBlogSlide(index) {
+    const { items } = getBlogElements();
+    if (!items.length) return;
+
+    blogIndex = index;
+    updateBlogCarousel();
+    resetBlogAutoSlide();
+}
+
+function startBlogAutoSlide() {
+    const { items } = getBlogElements();
+    if (!items.length) return;
+
+    // niente auto-slide su mobile
+    if (!isDesktop()) {
+        if (blogAutoSlide) {
+            clearInterval(blogAutoSlide);
+            blogAutoSlide = null;
+        }
+        return;
+    }
+
+    if (blogAutoSlide) clearInterval(blogAutoSlide);
+    blogAutoSlide = setInterval(() => {
+        moveBlogSlide(1);
+    }, 6000);
+}
+
+function resetBlogAutoSlide() {
+    startBlogAutoSlide();
+}
+
+window.addEventListener("load", () => {
+    updateBlogCarousel();
+    startBlogAutoSlide();
+});
+
+window.addEventListener("resize", () => {
+    updateBlogCarousel();
+    startBlogAutoSlide();
+});
+</script>
+
+{% endblock %}

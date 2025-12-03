@@ -1,0 +1,20 @@
+# Virtual env
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# DB locale
+db.sqlite3
+
+# File/env locali
+.env
+
+# Media uploadate in locale
+media/
+
+# Static raccolti (se usi collectstatic)
+staticfiles/

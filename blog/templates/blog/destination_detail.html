@@ -1,0 +1,160 @@
+{% extends "blog/base.html" %}
+{% load i18n %}
+{% get_current_language as LANGUAGE_CODE %}
+
+{% block content %}
+
+<section class="ws-hero-dest">
+    {% if destination.image %}
+        <div class="ws-hero-dest-image-wrapper">
+            <img src="{{ destination.image.url }}" alt="{{ destination.name }}" class="ws-hero-dest-image">
+        </div>
+    {% endif %}
+    <div class="ws-hero-dest-text">
+        <p class="ws-hero-kicker">
+            {% if LANGUAGE_CODE == "es" %}
+                Guía de destino
+            {% elif LANGUAGE_CODE == "it" %}
+                Guida alla destinazione
+            {% else %}
+                Destination guide
+            {% endif %}
+        </p>
+
+        <h1>{{ destination.name }}</h1>
+
+        {% if destination.country %}
+            <p class="ws-hero-detail-sub">{{ destination.country }}</p>
+        {% endif %}
+
+        <p class="ws-hero-detail-description">
+            {{ destination.short_description }}
+        </p>
+    </div>
+</section>
+
+<section class="ws-section ws-detail-content">
+    <h2>
+        {% if LANGUAGE_CODE == "es" %}
+            Por qué ir
+        {% elif LANGUAGE_CODE == "it" %}
+            Perché andarci
+        {% else %}
+            Why go there
+        {% endif %}
+    </h2>
+
+    <p>
+        {% if LANGUAGE_CODE == "es" %}
+            Aquí puedes añadir una descripción más larga y personal del destino:
+            el mood del lugar, el tipo de viaje que recomiendas (relax, fiesta, cultura, city break),
+            y qué fue lo que más te marcó.
+        {% elif LANGUAGE_CODE == "it" %}
+            Qui puoi inserire una descrizione più lunga e personale della destinazione:
+            il mood del posto, il tipo di viaggio che consigli (relax, party, cultura, citybreak),
+            cosa ti ha colpito di più.
+        {% else %}
+            Here you can add a longer, more personal description of the destination:
+            the mood of the place, the type of trip you’d recommend (relax, party, culture, city break),
+            and what stood out the most for you.
+        {% endif %}
+    </p>
+</section>
+
+<section class="ws-section ws-detail-grid">
+    <div>
+        <h2>
+            {% if LANGUAGE_CODE == "es" %}
+                Highlights rápidos
+            {% elif LANGUAGE_CODE == "it" %}
+                Highlight veloci
+            {% else %}
+                Quick highlights
+            {% endif %}
+        </h2>
+
+        <ul class="ws-detail-list">
+            <li>
+                {% if LANGUAGE_CODE == "es" %}
+                    Mejor época: personalízala según el destino.
+                {% elif LANGUAGE_CODE == "it" %}
+                    Miglior periodo: da personalizzare in base alla destinazione.
+                {% else %}
+                    Best time to go: customise it based on the destination.
+                {% endif %}
+            </li>
+            <li>
+                {% if LANGUAGE_CODE == "es" %}
+                    Zonas recomendadas para dormir: los barrios que más te gustaron.
+                {% elif LANGUAGE_CODE == "it" %}
+                    Zone consigliate per dormire: scegli i quartieri che ti sono piaciuti.
+                {% else %}
+                    Where to stay: the areas or neighbourhoods you liked the most.
+                {% endif %}
+            </li>
+            <li>
+                {% if LANGUAGE_CODE == "es" %}
+                    Experiencias imperdibles: atardeceres, locales, vistas panorámicas.
+                {% elif LANGUAGE_CODE == "it" %}
+                    Esperienze da non perdere: tramonto, locali, viste panoramiche.
+                {% else %}
+                    Must-do experiences: sunsets, bars, rooftops and panoramic views.
+                {% endif %}
+            </li>
+        </ul>
+    </div>
+
+    <div>
+        <h2>
+            {% if LANGUAGE_CODE == "es" %}
+                Consejos prácticos
+            {% elif LANGUAGE_CODE == "it" %}
+                Consigli pratici
+            {% else %}
+                Practical tips
+            {% endif %}
+        </h2>
+
+        <ul class="ws-detail-list">
+            <li>
+                {% if LANGUAGE_CODE == "es" %}
+                    Cómo moverse: taxi, metro, scooter, apps que usas.
+                {% elif LANGUAGE_CODE == "it" %}
+                    Come muoversi: taxi, metro, scooter, app che usi.
+                {% else %}
+                    Getting around: taxis, metro, scooters, apps you actually use.
+                {% endif %}
+            </li>
+            <li>
+                {% if LANGUAGE_CODE == "es" %}
+                    Presupuesto aproximado: low cost, medio, luxury.
+                {% elif LANGUAGE_CODE == "it" %}
+                    Budget indicativo: low cost, medio, luxury.
+                {% else %}
+                    Budget feel: low cost, mid-range or more on the luxury side.
+                {% endif %}
+            </li>
+            <li>
+                {% if LANGUAGE_CODE == "es" %}
+                    Duración ideal del viaje: fin de semana, 1 semana, etc.
+                {% elif LANGUAGE_CODE == "it" %}
+                    Durata ideale del viaggio: weekend, 1 settimana, ecc.
+                {% else %}
+                    Ideal trip length: weekend, one week, or more.
+                {% endif %}
+            </li>
+        </ul>
+    </div>
+</section>
+
+<a href="{% url 'destinations' %}" class="ws-link">
+    {% if LANGUAGE_CODE == "es" %}
+        ← Volver a destinos
+    {% elif LANGUAGE_CODE == "it" %}
+        ← Torna alle destinazioni
+    {% else %}
+        ← Back to destinations
+    {% endif %}
+</a>
+
+{% endblock %}
