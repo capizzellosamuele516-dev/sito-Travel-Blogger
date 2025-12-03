@@ -13,22 +13,14 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # ==============================
 
 # ⚠️ Per ora rimettiamo tutto HARD-CODATO come avevi tu, così il sito torna a funzionare.
-SECRET_KEY = 'django-insecure-*bpjnq_t^nj&=0(r9wm66$y99+opre5a7p3y^qy)os5-@)cy&w'
+SECRET_KEY = os.getenv("SECRET_KEY")
+DEBUG = os.getenv("DEBUG") == "True"
 
-# Puoi tenerlo True finché sistemi il deploy
-DEBUG = True
+ALLOWED_HOSTS = os.getenv("ALLOWED_HOSTS", ".onrender.com").split(",")
 
-ALLOWED_HOSTS = [
-    "127.0.0.1",
-    "localhost",
-    ".ngrok-free.dev",
-    "sams29.pythonanywhere.com",   # <--- AGGIUNTO SOLO QUESTO
+CSRF_TRUSTED_ORIGINS = [
+    origin.strip() for origin in os.getenv("CSRF_TRUSTED_ORIGINS", "https://*.onrender.com").split(",")
 ]
-
-CSRF_TRUSTED_ORIGINS = os.getenv(
-    "CSRF_TRUSTED_ORIGINS",
-    "https://*.ngrok-free.dev"
-).split(",")
 
 
 # ==============================
