@@ -1,22 +1,25 @@
-# Virtual env
-.venv/
-venv/
-
-# Python cache
+# Python
 __pycache__/
-*.py[cod]
+*.pyc
 *.pyo
+*.pyd
+*.sqlite3-journal
 
-# DB locale
+# Django
 db.sqlite3
-
-# File/env locali
-.env
-
-# Media uploadate in locale
 media/
 
-# Static raccolti (se usi collectstatic)
+# Environments
+venv/
+.venv/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Django static build
 staticfiles/
-
-
